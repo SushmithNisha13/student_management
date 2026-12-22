@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Search Student</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container narrow">
+    <p class="eyebrow">STUDENT RECORDS</p>
+    <h1>Search Student</h1>
+    <section class="panel">
+      <form method="get" action="{{ url_for('search_student') }}">
+        <label>Register Number
+          <input name="register_no" value="{{ register_no }}" required placeholder="Enter register number">
+        </label>
+        <button type="submit">Search</button>
+      </form>
+    </section>
+    {% if searched %}
+      {% if student %}
+        <section class="panel">
+          <h2>Student Found</h2>
+          <dl>
+            <dt>Register Number</dt><dd>{{ student.register_no }}</dd>
+            <dt>Name</dt><dd>{{ student.name }}</dd>
+            <dt>Department</dt><dd>{{ student.department }}</dd>
+            <dt>Email</dt><dd>{{ student.email }}</dd>
+            <dt>Year</dt><dd>{{ student.year }}</dd>
+          </dl>
+        </section>
+      {% else %}
+        <div class="alert error">No student found with register number {{ register_no }}.</div>
+      {% endif %}
+    {% endif %}
+    <a href="{{ url_for('index') }}">← Back to student list</a>
+  </main>
+</body>
+</html>
