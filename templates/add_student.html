@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Add Student</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container narrow">
+    <p class="eyebrow">STUDENT RECORDS</p>
+    <h1>Add Student</h1>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="alert {{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+    <section class="panel">
+      <form method="post" action="{{ url_for('add_student') }}">
+        <label>Register Number
+          <input name="register_no" required maxlength="30" placeholder="e.g. 23CS001">
+        </label>
+        <label>Student Name
+          <input name="name" required maxlength="100" placeholder="Full name">
+        </label>
+        <label>Department
+          <input name="department" required maxlength="100" placeholder="e.g. CSE">
+        </label>
+        <label>Email
+          <input type="email" name="email" required maxlength="150" placeholder="student@example.com">
+        </label>
+        <label>Year of Study
+          <select name="year" required>
+            <option value="">Select year</option>
+            {% for y in range(1, 6) %}<option value="{{ y }}">{{ y }}</option>{% endfor %}
+          </select>
+        </label>
+        <button type="submit">Save Student</button>
+      </form>
+    </section>
+    <a href="{{ url_for('index') }}">← Back to student list</a>
+  </main>
+</body>
+</html>
