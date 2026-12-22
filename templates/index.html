@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Information Management</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <p class="eyebrow">CLOUD COMPUTING TECHNOLOGIES</p>
+      <h1>Student Information System</h1>
+      <p class="muted">Manage registered student details.</p>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="alert {{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+
+    <nav>
+      <a class="button-link" href="{{ url_for('add_student') }}">+ Add Student</a>
+      <a class="button-link secondary" href="{{ url_for('search_student') }}">Search Student</a>
+    </nav>
+
+    <section class="panel">
+      <div class="table-heading">
+        <h2>Registered Students</h2>
+        <span>{{ students|length }} record(s)</span>
+      </div>
+      {% if students %}
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Register No.</th><th>Name</th><th>Department</th><th>Email</th><th>Year</th><th>Action</th></tr></thead>
+          <tbody>
+          {% for student in students %}
+            <tr>
+              <td>{{ student.register_no }}</td>
+              <td>{{ student.name }}</td>
+              <td>{{ student.department }}</td>
+              <td>{{ student.email }}</td>
+              <td>{{ student.year }}</td>
+              <td>
+                <form method="post" action="{{ url_for('delete_student', register_no=student.register_no) }}" onsubmit="return confirm('Delete this student record?');">
+                  <button class="danger" type="submit">Delete</button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+        <p class="empty">No student records yet. Select “Add Student” to register the first student.</p>
+      {% endif %}
+    </section>
+    <footer>Student Information Management System · Python, Flask and SQLite</footer>
+  </main>
+</body>
+</html>
